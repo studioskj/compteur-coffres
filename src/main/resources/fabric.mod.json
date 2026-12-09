@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "compteur-coffres",
+  "version": "${version}",
+  "name": "Compteur de coffres",
+  "description": "Affiche en permanence le nombre de coffres dans le chunk où tu te trouves.",
+  "authors": ["Anthony"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["compteurcoffres.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.11.3",
+    "minecraft": "1.17.x",
+    "java": ">=16"
+  }
+}
