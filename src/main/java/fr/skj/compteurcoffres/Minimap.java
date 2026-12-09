@@ -97,7 +97,7 @@ public class Minimap {
 					int luminosite = nord == PAS_DE_DONNEE || h == nord ? 220 : (h > nord ? 255 : 180);
 					couleur = versAbgr(rgb, luminosite);
 				}
-				image.setPixelColor(i, j, couleur);
+				image.setColor(i, j, couleur);
 			}
 			System.arraycopy(hauteursLigne, 0, hauteursLignePrecedente, 0, TAILLE);
 		}
