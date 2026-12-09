@@ -1,0 +1,10 @@
+[
+  {
+    "modid": "compteurcoffres",
+    "name": "Compteur de coffres",
+    "description": "Compteur de coffres dans tous les chunks chargés, chunk actuel, direction des coffres, minimap, coordonnées et zoom (touche C). 100 % client, n'envoie aucun paquet au serveur.",
+    "version": "${version}",
+    "mcversion": "1.8.9",
+    "authorList": ["Anthony"]
+  }
+]
