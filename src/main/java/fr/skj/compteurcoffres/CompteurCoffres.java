@@ -69,7 +69,9 @@ public final class CompteurCoffres {
 			client.player.sendMessage(new LiteralText(r.total() + " coffres dans " + r.chunks + " chunks chargés : "
 					+ r.simples() + " simples (dont " + r.doublesSimples() + " doubles), "
 					+ r.pieges() + " piégés (dont " + r.doublesPieges() + " doubles). "
-					+ r.blocs() + " blocs de coffre au total."), false);
+					+ r.blocs() + " blocs de coffre au total. Ce chunk (" + r.chunkX + ", " + r.chunkZ + ") : "
+					+ r.chunkActuel.total() + " coffres (" + r.chunkActuel.simples() + " simples, "
+					+ r.chunkActuel.pieges() + " piégés)."), false);
 		}
 		mAvant = m;
 		kAvant = k;
@@ -96,6 +98,25 @@ public final class CompteurCoffres {
 			tr.drawWithShadow(matrices, "Coffres : " + r.total(), 4, 4, 0xFFD27F);
 			tr.drawWithShadow(matrices, r.simples() + " simples · " + r.pieges() + " piégés · "
 					+ r.chunks + " chunks", 4, 4 + tr.fontHeight + 2, 0xE0E0E0);
+			ChestCounter.Resultat ici = r.chunkActuel;
+			String ligneChunk = "Ce chunk (" + r.chunkX + ", " + r.chunkZ + ") : " + ici.total()
+					+ (ici.total() > 1 ? " coffres" : " coffre");
+			if (ici.pieges() > 0) {
+				ligneChunk += " dont " + ici.pieges() + (ici.pieges() > 1 ? " piégés" : " piégé");
+			}
+			tr.drawWithShadow(matrices, ligneChunk, 4, 4 + 2 * (tr.fontHeight + 2), 0x9FE0A8);
+
+			// Répartition par direction (hors chunk actuel)
+			int[] d = r.parDirection;
+			tr.drawWithShadow(matrices, "N " + d[0] + " · S " + d[1] + " · E " + d[2] + " · O " + d[3],
+					4, 4 + 3 * (tr.fontHeight + 2), 0xE0E0E0);
+
+			// Chunk avec coffres le plus proche
+			String proche = r.procheNb > 0
+					? "Plus proche : " + r.procheNb + (r.procheNb > 1 ? " coffres" : " coffre")
+						+ " à ~" + r.distanceProcheBlocs() + " blocs au " + r.directionProche()
+					: "Aucun autre chunk avec des coffres";
+			tr.drawWithShadow(matrices, proche, 4, 4 + 4 * (tr.fontHeight + 2), 0xE0E0E0);
 		}
 
 		// Coordonnées (+ minimap), en haut à droite
