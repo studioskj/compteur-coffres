@@ -3,6 +3,13 @@
   "minVersion": "0.8",
   "package": "fr.skj.compteurcoffres.mixin",
   "compatibilityLevel": "JAVA_16",
-  "client": ["InGameHudMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": [
+    "InGameHudMixin",
+    "MinecraftClientMixin",
+    "GameRendererMixin",
+    "MouseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

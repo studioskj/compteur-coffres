@@ -3,7 +3,7 @@
   "id": "compteur-coffres",
   "version": "${version}",
   "name": "Compteur de coffres",
-  "description": "Affiche en permanence le nombre de coffres dans le chunk où tu te trouves.",
+  "description": "Compteur de coffres dans tous les chunks chargés, minimap, coordonnées et zoom (touche C). 100 % client, n'envoie aucun paquet au serveur.",
   "authors": ["Anthony"],
   "license": "MIT",
   "environment": "client",
