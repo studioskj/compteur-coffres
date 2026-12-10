@@ -17,7 +17,7 @@ import net.minecraft.world.chunk.WorldChunk;
  */
 public class ChestCounter {
 
-	private static final int INTERVALLE_TICKS = 10; // 0,5 s
+	private static final int INTERVALLE_TICKS = 20; // 1 s (allégé)
 	/** Couvre la distance d'affichage maximale (32) + la marge du client. */
 	private static final int RAYON_CHUNKS = 35;
 

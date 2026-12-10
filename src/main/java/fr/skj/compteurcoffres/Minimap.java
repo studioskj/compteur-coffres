@@ -35,13 +35,17 @@ public class Minimap {
 	/** Taille d'affichage à l'écran (en pixels d'interface). */
 	public static final int TAILLE_ECRAN = 80;
 
-	private static final int INTERVALLE_TICKS = 5;
+	/** Mise à jour quand le joueur a bougé (au plus 2 fois par seconde)… */
+	private static final int INTERVALLE_TICKS = 10;
+	/** …et au moins toutes les 2 secondes pour suivre les blocs posés/cassés. */
+	private static final int INTERVALLE_MAX_TICKS = 40;
 	private static final int PAS_DE_DONNEE = Integer.MIN_VALUE;
 	private static final int COULEUR_VIDE = 0xFF101010; // ABGR
 
 	private NativeImageBackedTexture texture;
 	private Identifier textureId;
-	private int ticks = INTERVALLE_TICKS;
+	private int ticks = INTERVALLE_MAX_TICKS;
+	private int dernierX = Integer.MIN_VALUE, dernierZ = Integer.MIN_VALUE;
 
 	private final int[] hauteursLignePrecedente = new int[TAILLE];
 	private final int[] hauteursLigne = new int[TAILLE];
@@ -55,8 +59,14 @@ public class Minimap {
 	}
 
 	public void tick(MinecraftClient client) {
-		if (++ticks < INTERVALLE_TICKS) return;
+		ticks++;
+		if (ticks < INTERVALLE_TICKS) return;
+		BlockPos ici = client.player.getBlockPos();
+		boolean aBouge = ici.getX() != dernierX || ici.getZ() != dernierZ;
+		if (!aBouge && ticks < INTERVALLE_MAX_TICKS) return;
 		ticks = 0;
+		dernierX = ici.getX();
+		dernierZ = ici.getZ();
 		initSiBesoin(client);
 		actualiser(client.world, client.player);
 	}

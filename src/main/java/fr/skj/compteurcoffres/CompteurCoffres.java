@@ -20,7 +20,7 @@ import org.lwjgl.glfw.GLFW;
  * déjà présent sur ton client et dessiner à l'écran.
  *
  * Touches (actives seulement en jeu, pas dans le chat ni les menus) :
- *   C (maintenir) zoom · M minimap · K compteur · J détail dans le chat
+ *   C (maintenir) zoom · M minimap · K compteur · J détail dans le chat · O mode performance
  */
 public final class CompteurCoffres {
 
@@ -30,7 +30,7 @@ public final class CompteurCoffres {
 	private static boolean compteurVisible = true;
 	private static boolean minimapVisible = true;
 
-	private static boolean mAvant, kAvant, jAvant;
+	private static boolean mAvant, kAvant, jAvant, oAvant;
 
 	private CompteurCoffres() {}
 
@@ -54,6 +54,12 @@ public final class CompteurCoffres {
 		boolean m = enJeu && InputUtil.isKeyPressed(fenetre, GLFW.GLFW_KEY_M);
 		boolean k = enJeu && InputUtil.isKeyPressed(fenetre, GLFW.GLFW_KEY_K);
 		boolean j = enJeu && InputUtil.isKeyPressed(fenetre, GLFW.GLFW_KEY_J);
+		boolean o = enJeu && InputUtil.isKeyPressed(fenetre, GLFW.GLFW_KEY_O);
+
+		if (o && !oAvant) {
+			boolean actif = ModePerformance.basculer(client);
+			barreAction(client, actif ? "Mode performance activé" : "Mode performance désactivé (réglages restaurés)");
+		}
 
 		if (m && !mAvant) {
 			minimapVisible = !minimapVisible;
@@ -76,6 +82,7 @@ public final class CompteurCoffres {
 		mAvant = m;
 		kAvant = k;
 		jAvant = j;
+		oAvant = o;
 	}
 
 	private static void barreAction(MinecraftClient client, String texte) {
@@ -121,7 +128,8 @@ public final class CompteurCoffres {
 
 		// Coordonnées (+ minimap), en haut à droite
 		BlockPos p = player.getBlockPos();
-		String coords = p.getX() + ", " + p.getY() + ", " + p.getZ() + "  " + direction(player.getYaw());
+		String coords = p.getX() + ", " + p.getY() + ", " + p.getZ() + "  " + direction(player.getYaw())
+				+ "  " + ModePerformance.fps(client) + " FPS" + (ModePerformance.estActif() ? " · perf" : "");
 
 		if (minimapVisible) {
 			int t = Minimap.TAILLE_ECRAN;
